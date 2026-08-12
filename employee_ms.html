@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">EMS</div>
+        <div>
+          <h1>Employee MS</h1>
+          <p>Management System</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="employees">
+          <span class="nav-icon">👥</span> Employees
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Data saved locally in your browser</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle">Overview of your workforce</p>
+        </div>
+        <button class="btn btn-primary" id="add-employee-btn">
+          <span>+</span> Add Employee
+        </button>
+      </header>
+
+      <!-- Dashboard View -->
+      <section id="dashboard-view" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Employees</div>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Employees</div>
+            <div class="stat-value" id="stat-active">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Departments</div>
+            <div class="stat-value" id="stat-departments">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Average Salary</div>
+            <div class="stat-value" id="stat-salary">—</div>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel">
+            <h3>Employees by Department</h3>
+            <div id="department-chart" class="chart-bars"></div>
+          </div>
+          <div class="panel">
+            <h3>Recent Hires</h3>
+            <ul id="recent-list" class="recent-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Employees View -->
+      <section id="employees-view" class="view">
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="search-input" placeholder="Search by name, ID, or email...">
+          </div>
+          <select id="filter-department" class="select">
+            <option value="">All Departments</option>
+          </select>
+          <select id="filter-status" class="select">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="On Leave">On Leave</option>
+            <option value="Terminated">Terminated</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Job Title</th>
+                <th>Salary</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employees-table-body"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">🏢</div>
+            <h3>No employees yet</h3>
+            <p>Add your first employee to get started.</p>
+            <button class="btn btn-primary" id="empty-add-btn">Add Employee</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Employee Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Employee</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="employee-form">
+        <input type="hidden" id="employee-id">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="employee-number">Employee ID *</label>
+            <input type="text" id="employee-number" required placeholder="e.g. EMP-2026-001">
+          </div>
+          <div class="form-group">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" required placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" required placeholder="jane@company.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 555-0100">
+          </div>
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select id="department" required>
+              <option value="">Select department</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Human Resources">Human Resources</option>
+              <option value="Finance">Finance</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Sales">Sales</option>
+              <option value="Operations">Operations</option>
+              <option value="Customer Support">Customer Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="job-title">Job Title *</label>
+            <input type="text" id="job-title" required placeholder="Software Engineer">
+          </div>
+          <div class="form-group">
+            <label for="salary">Salary (USD)</label>
+            <input type="number" id="salary" min="0" step="1000" placeholder="75000">
+          </div>
+          <div class="form-group">
+            <label for="hire-date">Hire Date *</label>
+            <input type="date" id="hire-date" required>
+          </div>
+          <div class="form-group">
+            <label for="status">Status *</label>
+            <select id="status" required>
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Terminated">Terminated</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation -->
+  <div id="delete-overlay" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Delete Employee</h3>
+        <button class="icon-btn" id="delete-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="delete-message">Are you sure you want to delete <strong id="delete-name"></strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="delete-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
